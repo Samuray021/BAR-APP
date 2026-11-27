@@ -34,23 +34,18 @@ export function CocktailCards({ recipes, loading, loadError, onReload }: Props) 
         <div className="cocktail-deck" tabIndex={0} role="region" aria-label="Карточки коктейлей">
           {cocktails.map((recipe, index) => <article className="cocktail-card" key={recipe.id} aria-labelledby={'cocktail-' + recipe.id}>
             <div className="cocktail-card-header">
-              <span className="eyebrow">КОКТЕЙЛЬ</span>
+              <h2 id={'cocktail-' + recipe.id}>{recipe.name}</h2>
               <span className="cocktail-count">{index + 1} / {cocktails.length}</span>
             </div>
-            <h2 id={'cocktail-' + recipe.id}>{recipe.name}</h2>
-            <h3>Ингредиенты</h3>
-            {(recipe.ingredients ?? []).length ? <div className="ingredient-list cocktail-ingredients">
+            {(recipe.ingredients ?? []).length ? <div className="ingredient-list cocktail-ingredients" aria-label="Ингредиенты">
               {(recipe.ingredients ?? []).map((ingredient, i) => <div key={i}>
                 <span>{ingredient.name}</span>
                 <b>{[ingredient.amount, ingredient.unit].filter(value => value !== undefined && value !== null && value !== '').join(' ') || '—'}</b>
               </div>)}
             </div> : <p className="cocktail-method">Состав не указан.</p>}
-            <h3>Метод приготовления</h3>
-            <p className="cocktail-method">{recipe.preparation?.trim() || 'Способ приготовления не указан.'}</p>
-            <div className="cocktail-card-footer" aria-hidden="true">{index + 1 < cocktails.length ? '↓  Следующий коктейль' : 'Последняя карточка'}</div>
+            <p className="cocktail-method"><strong>Метод: </strong>{recipe.preparation?.trim() || 'не указан'}</p>
           </article>)}
         </div>
-        {cocktails.length > 1 && <div className="cocktail-hint">Листайте вверх и вниз</div>}
       </>}
   </div>
 }
