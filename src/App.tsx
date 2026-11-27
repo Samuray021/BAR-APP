@@ -5,12 +5,14 @@ import { supabase } from './lib/supabase'
 import type { Recipe, Staff, Ingredient } from './types'
 import { OperationsPanel } from './OperationsPanel'
 import { RecipeQuiz } from './RecipeQuiz'
+import { CocktailCards } from './CocktailCards'
 
 const iconUrl = import.meta.env.BASE_URL + 'icon.svg'
 
-type Tab = 'recipes' | 'quiz' | 'schedule' | 'team' | 'settings'
+type Tab = 'recipes' | 'cocktails' | 'quiz' | 'schedule' | 'team' | 'settings'
 const nav: { id: Tab; title: string; icon: string }[] = [
   { id: 'recipes', title: 'Техкарты', icon: '◈' },
+  { id: 'cocktails', title: 'Коктейли', icon: '♧' },
   { id: 'quiz', title: 'Тест', icon: '✓' },
   { id: 'schedule', title: 'График', icon: '▦' },
   { id: 'team', title: 'Команда', icon: '♙' },
@@ -184,14 +186,14 @@ export default function App() {
   return <div className={'app-shell theme-' + profile.color_mode + ' accent-' + profile.theme}>
     <header className="topbar"><div className="brand-lockup compact"><img className="brand-image" src={iconUrl} alt="BAR ASSIST"/><div><strong>BAR ASSIST</strong><small>by studio Samuray_021</small></div></div><div className="user-area"><div className="user-avatar">{staff.name.slice(0,1).toUpperCase()}</div><div className="user-meta"><b>{staff.name}</b><small>{manager ? 'Управляющий' : 'Сотрудник'}</small></div><button className="icon-btn" onClick={signOut} aria-label="Выйти">↗</button></div></header>
     <main className="workspace"><aside className="sidebar"><div className="side-label">РАЗДЕЛЫ</div>{nav.map(n => <button key={n.id} className={'nav-item ' + (tab === n.id ? 'active' : '')} aria-current={tab === n.id ? 'page' : undefined} onClick={() => setTab(n.id)}><span>{n.icon}</span>{n.title}{n.id === 'recipes' && <small>{recipes.length}</small>}</button>)}</aside>
-      <section className="content">{tab === 'recipes' ? <>
+      <section className={tab === 'cocktails' ? 'content content-cocktails' : 'content'}>{tab === 'recipes' ? <>
         <div className="page-heading"><div><h1>Технологические карты</h1></div>{manager && <button className="primary-btn add-btn" onClick={createRecipe}>＋ Новая техкарта</button>}</div>
         <div className="stats-row"><div className="stat-card"><small>ВСЕГО ПОЗИЦИЙ</small><strong>{recipes.length}</strong></div><div className="stat-card"><small>КАТЕГОРИЙ</small><strong>{categories.length - 1}</strong></div><div className="stat-card"><small>РЕЗУЛЬТАТЫ</small><strong>{shown.length}</strong></div></div>
         <div className="toolbar"><div className="search-box"><span>⌕</span><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Поиск по названию или ингредиенту"/></div><button className="subtle-btn" onClick={() => { setQuery(''); setCategory('Все'); void loadRecipes() }}>↻ Обновить</button></div>
         <div className="category-row">{categories.map(c => <button key={c} className={'category-chip ' + (category === c ? 'chosen' : '')} onClick={() => setCategory(c)}>{c}</button>)}</div>
         {message && <div className="notice">{message}<button onClick={() => setMessage('')}>×</button></div>}
         {loading ? <div className="empty-state">Загружаем техкарты…</div> : shown.length ? <div className="recipe-grid">{shown.map(r => <button className="recipe-card" key={r.id} onClick={() => setSelected(r)}><div className="recipe-card-top"><span className="recipe-category">{r.category}</span><span className="card-arrow">↗</span></div><h3>{r.name}</h3><p>{(r.ingredients ?? []).slice(0,3).map(i => i.name).join(' · ') || 'Состав не указан'}</p><div className="recipe-card-foot"><span>{r.yield ? 'Выход ' + r.yield + ' мл' : 'Технологическая карта'}</span><b>{r.price ? r.price + ' ₽' : 'Подробнее'}</b></div></button>)}</div> : <div className="empty-state"><b>Ничего не найдено</b><span>Измените запрос или категорию.</span></div>}
-      </> : tab !== 'quiz' && <OperationsPanel tab={tab} staff={staff} manager={manager} profile={profile} onProfileChange={setProfile} onMessage={setMessage} />}
+      </> : tab === 'cocktails' ? <CocktailCards recipes={recipes} loading={loading} loadError={recipeLoadError} onReload={loadRecipes}/> : tab !== 'quiz' && <OperationsPanel tab={tab} staff={staff} manager={manager} profile={profile} onProfileChange={setProfile} onMessage={setMessage} />}
         <div hidden={tab !== 'quiz'}><RecipeQuiz recipes={recipes} loading={loading} loadError={recipeLoadError} onReload={loadRecipes} onOpenRecipe={setSelected}/></div>
       </section>
     </main>

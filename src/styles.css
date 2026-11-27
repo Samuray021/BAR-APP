@@ -249,3 +249,74 @@ html { scrollbar-gutter: stable; }
 }
 .ops-alert { display: flex; align-items: center; justify-content: space-between; gap: 12px; overflow-wrap: anywhere; }
 .ops-alert .close-btn { position: static; flex: 0 0 auto; }
+
+
+/* Full-height vertical cocktail cards. Long recipes remain scrollable. */
+.content.content-cocktails {
+  padding: 24px clamp(22px, 4vw, 60px) 24px;
+  min-width: 0;
+}
+.cocktails-page {
+  height: calc(100vh - 124px);
+  height: calc(100dvh - 124px);
+  min-height: 240px;
+  max-width: 760px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.cocktails-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+.cocktails-heading h1 { margin: 0; font-size: clamp(25px, 3vw, 34px); letter-spacing: -.8px; }
+.cocktails-heading > span { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; }
+.cocktail-deck {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  border-radius: 18px;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+.cocktail-deck::-webkit-scrollbar { display: none; }
+.cocktail-deck:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cocktail-card {
+  flex: 0 0 auto;
+  min-height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--panel2), var(--panel));
+  color: var(--text);
+  padding: clamp(20px, 4vw, 38px);
+  overflow-wrap: anywhere;
+}
+.cocktail-card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cocktail-count { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.cocktail-card h2 { font-size: clamp(28px, 4vw, 44px); letter-spacing: -1px; line-height: 1.12; margin: 20px 0 24px; }
+.cocktail-card h3 { margin: 0 0 8px; font-size: 15px; color: var(--muted); font-weight: 700; }
+.cocktail-ingredients { margin-bottom: 24px; }
+.cocktail-ingredients > div { font-size: clamp(16px, 2vw, 20px); padding: 11px 0; align-items: baseline; }
+.cocktail-method { white-space: pre-wrap; font-size: clamp(16px, 2vw, 19px); line-height: 1.6; margin: 0 0 22px; color: var(--text); }
+.cocktail-card-footer { margin-top: auto; text-align: center; color: var(--muted); font-size: 12px; padding-top: 16px; }
+.cocktail-hint { flex-shrink: 0; text-align: center; font-size: 11px; color: var(--muted); }
+@media (max-width: 700px) {
+  .mobile-nav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mobile-item { min-width: 0; border-radius: 7px; }
+  .mobile-item small { font-size: clamp(8px, 2.35vw, 9px); }
+  .content.content-cocktails { padding: 14px 12px calc(76px + env(safe-area-inset-bottom)); }
+  .cocktails-page { height: calc(100vh - 154px - env(safe-area-inset-bottom)); height: calc(100dvh - 154px - env(safe-area-inset-bottom)); gap: 8px; }
+  .cocktail-card { padding: 19px; }
+  .cocktail-card h2 { margin: 15px 0 20px; }
+  .cocktail-ingredients > div { padding: 9px 0; }
+}
